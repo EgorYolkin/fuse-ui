@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Package declarations resolve under both `NodeNext` and `Bundler`, and
+  `Accordion` preserves the item value type in its change handler.
+- Base UI wrappers now merge state-dependent `className` results with their
+  defaults. `Switcher` reports selections whose value is an empty string.
+- `DataTable` searches primitive and nullable rows without throwing and shows
+  keyboard focus on its filter.
+- Carousel navigation skips animation when reduced motion is requested.
+  Toasts beyond the provider limit no longer occupy space or show controls.
+
 ## [0.4.0] - 2026-07-29
 
 ### Added

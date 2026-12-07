@@ -175,7 +175,15 @@ import { CodeBlock } from "@egoryolkin/fuse-ui"
 
 Inline `<code>` elements receive the same technical surface treatment from the shared stylesheet.
 
-All component props are exported through the generated TypeScript declarations and extend the relevant native or Base UI props where appropriate.
+Import components and their types from `@egoryolkin/fuse-ui`. The package
+ships a single declaration entry for TypeScript's `Bundler` and `NodeNext`
+resolution modes. Wrappers such as `Switch` accept a state-based `className`:
+`className={({ checked }) => checked ? "selected" : undefined}` adds a class
+without discarding the component's default styling.
+
+`DataTable` searches primitive rows by their text and object rows by their
+enumerable values. `null` and `undefined` rows have no default search text.
+Pass `getSearchValue` to search nested fields or match a custom cell label.
 
 ## Styling and theming
 

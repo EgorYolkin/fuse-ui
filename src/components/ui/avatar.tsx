@@ -4,7 +4,7 @@ import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cva, type VariantProps } from "class-variance-authority"
 import type { HTMLAttributes } from "react"
 
-import { cn } from "@/lib/utils"
+import { cn, mergeStateClassName } from "@/lib/utils"
 
 const avatarVariants = cva("inline-flex shrink-0 items-center justify-center overflow-hidden border border-border-strong bg-background-muted align-middle font-mono font-semibold text-text-primary select-none", {
   variants: {
@@ -15,15 +15,15 @@ const avatarVariants = cva("inline-flex shrink-0 items-center justify-center ove
 })
 
 function Avatar({ className, size, shape, ...props }: AvatarPrimitive.Root.Props & VariantProps<typeof avatarVariants>) {
-  return <AvatarPrimitive.Root data-slot="avatar" className={cn(avatarVariants({ size, shape }), className)} {...props} />
+  return <AvatarPrimitive.Root data-slot="avatar" className={mergeStateClassName(className, avatarVariants({ size, shape }))} {...props} />
 }
 
 function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
-  return <AvatarPrimitive.Image className={cn("size-full object-cover", className)} {...props} />
+  return <AvatarPrimitive.Image className={mergeStateClassName(className, "size-full object-cover")} {...props} />
 }
 
 function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props) {
-  return <AvatarPrimitive.Fallback className={cn("flex size-full items-center justify-center uppercase", className)} {...props} />
+  return <AvatarPrimitive.Fallback className={mergeStateClassName(className, "flex size-full items-center justify-center uppercase")} {...props} />
 }
 
 function AvatarGroup({ className, ...props }: HTMLAttributes<HTMLDivElement>) {

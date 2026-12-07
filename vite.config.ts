@@ -27,6 +27,9 @@ export default defineConfig({
       include: ["src"],
       exclude: ["src/**/*.stories.ts", "src/**/*.stories.tsx"],
       outDir: "dist/types",
+      rollupTypes: true,
+      // Expose the Prism theme types without pulling its React 18 JSX globals into consumers.
+      bundledPackages: ["prism-react-renderer"],
       tsconfigPath: "./tsconfig.json",
     }),
   ],

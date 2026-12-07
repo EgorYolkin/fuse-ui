@@ -8,6 +8,7 @@ const options = [
   { value: "en", label: "English" },
   { value: "ru", label: "Русский" },
   { value: "de", label: "Deutsch" },
+  { value: "", label: "System default" },
 ] as const
 
 function SwitcherExample() {
@@ -33,9 +34,14 @@ export const Playground: Story = {
   render: () => <SwitcherExample />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole("combobox", { name: "Select language" }))
+    const trigger = canvas.getByRole("combobox", { name: "Select language" })
+    await userEvent.click(trigger)
     const page = within(canvasElement.ownerDocument.body)
     await userEvent.click(await page.findByRole("option", { name: "Русский" }))
-    await expect(canvas.getByRole("combobox", { name: "Select language" })).toHaveTextContent("Русский")
+    await expect(trigger).toHaveTextContent("Русский")
+
+    await userEvent.click(trigger)
+    await userEvent.click(await page.findByRole("option", { name: "System default" }))
+    await expect(trigger).toHaveTextContent("System default")
   },
 }
