@@ -161,6 +161,11 @@ Complete props, live previews, and implementation examples are available at **[f
 
 The Combobox export includes styled input, trigger, popup, list, item, indicator, group, empty-state, clear, and portal helpers. Stacked panels and staggered lists expose their corresponding content/item helpers. Buttons and badges share `default`, `outline`, `ghost`, and `destructive` visual variants.
 
+`Switch` and `Checkbox` support `size="sm"`, `size="default"` (the original
+size), and `size="lg"`. The thumb and checkmark scale with their controls.
+Use a clickable label around compact controls to give the text and control a
+single target.
+
 `CodeBlock` applies Fuse UI syntax colors to highlighted source and includes a copy button. It also supports optional line numbers:
 
 ```tsx

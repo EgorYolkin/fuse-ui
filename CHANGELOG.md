@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Small and large `Switch` and `Checkbox` sizes, with side-by-side Storybook
+  examples. Omitting `size` keeps the original control dimensions.
+
+### Fixed
+
+- Switch thumbs stay inset at both ends of the track in LTR and RTL layouts.
+- Unavailable accordion sections show a lock and muted text instead of an
+  expand icon and do not highlight on hover.
+
 ## [0.4.0] - 2026-07-29
 
 ### Added

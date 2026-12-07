@@ -1,7 +1,7 @@
 "use client"
 
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
-import { PlusIcon } from "lucide-react"
+import { LockKeyholeIcon, PlusIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -20,11 +20,12 @@ function AccordionHeader({ className, ...props }: AccordionPrimitive.Header.Prop
 function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.Trigger.Props) {
   return (
     <AccordionPrimitive.Trigger
-      className={cn("group flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 bg-transparent px-4 py-3 text-left text-sm font-semibold text-text-primary transition-colors outline-none hover:bg-background-muted focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50", className)}
+      className={cn("group flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 bg-transparent px-4 py-3 text-start text-sm font-semibold text-text-primary transition-colors outline-none not-aria-disabled:hover:bg-background-muted focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-disabled:cursor-not-allowed aria-disabled:text-text-muted", className)}
       {...props}
     >
       {children}
-      <PlusIcon className="size-4 shrink-0 transition-transform duration-150 motion-reduce:transition-none group-data-panel-open:rotate-45" aria-hidden="true" />
+      <PlusIcon className="size-4 shrink-0 transition-transform duration-150 motion-reduce:transition-none group-data-panel-open:rotate-45 group-aria-disabled:hidden" aria-hidden="true" />
+      <LockKeyholeIcon className="hidden size-4 shrink-0 group-aria-disabled:block" aria-hidden="true" />
     </AccordionPrimitive.Trigger>
   )
 }

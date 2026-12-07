@@ -28,6 +28,13 @@ export const Playground: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole("button", { name: "Does it support themes?" }))
     await expect(canvas.getByText(/semantic tokens/)).toBeVisible()
+
+    const unavailable = canvas.getByRole("button", { name: "Unavailable section" })
+    await expect(unavailable).toHaveAttribute("aria-disabled", "true")
+    await userEvent.click(unavailable)
+    await userEvent.keyboard("{Enter}")
+    await expect(unavailable).toHaveAttribute("aria-expanded", "false")
+    await expect(canvas.getByText(/semantic tokens/)).toBeVisible()
   },
 }
 
