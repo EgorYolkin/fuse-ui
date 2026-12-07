@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { expect, userEvent, within } from "storybook/test"
+import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./carousel"
 
@@ -22,9 +22,14 @@ export const Playground: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const next = canvas.getByRole("button", { name: "Next slide" })
-    await expect(next).toBeEnabled()
+    await waitFor(() => expect(next).toBeEnabled())
+    const [first, second] = canvas.getAllByRole("group", { name: /of 3/ })
+    const start = first.getBoundingClientRect().left
     await userEvent.click(next)
     await expect(canvas.getByRole("button", { name: "Previous slide" })).toBeEnabled()
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      await expect(second.getBoundingClientRect().left).toBeCloseTo(start, 0)
+    }
   },
 }
 

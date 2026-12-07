@@ -28,11 +28,11 @@ function Switcher<T extends string>({
   placeholder,
 }: SwitcherProps<T>) {
   return (
-    <SelectPrimitive.Root
+    <SelectPrimitive.Root<T>
       items={options}
       value={value}
       onValueChange={(nextValue) => {
-        if (nextValue) onChange(nextValue as T);
+        if (nextValue !== null) onChange(nextValue);
       }}
     >
       <SelectPrimitive.Trigger

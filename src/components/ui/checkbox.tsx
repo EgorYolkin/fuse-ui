@@ -3,7 +3,7 @@
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import { CheckIcon, MinusIcon } from "lucide-react"
 
-import { cn } from "@/lib/utils"
+import { mergeStateClassName } from "@/lib/utils"
 
 const checkboxSizes = { sm: "size-3.5", default: "size-4", lg: "size-5" }
 

@@ -3,18 +3,18 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import { LockKeyholeIcon, PlusIcon } from "lucide-react"
 
-import { cn } from "@/lib/utils"
+import { mergeStateClassName } from "@/lib/utils"
 
-function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
-  return <AccordionPrimitive.Root className={cn("w-full min-w-0 border border-border bg-surface", className)} {...props} />
+function Accordion<Value>({ className, ...props }: AccordionPrimitive.Root.Props<Value>) {
+  return <AccordionPrimitive.Root<Value> className={mergeStateClassName(className, "w-full min-w-0 border border-border bg-surface")} {...props} />
 }
 
 function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
-  return <AccordionPrimitive.Item className={cn("min-w-0 border-b border-border last:border-b-0", className)} {...props} />
+  return <AccordionPrimitive.Item className={mergeStateClassName(className, "min-w-0 border-b border-border last:border-b-0")} {...props} />
 }
 
 function AccordionHeader({ className, ...props }: AccordionPrimitive.Header.Props) {
-  return <AccordionPrimitive.Header className={cn("m-0", className)} {...props} />
+  return <AccordionPrimitive.Header className={mergeStateClassName(className, "m-0")} {...props} />
 }
 
 function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.Trigger.Props) {
@@ -33,7 +33,7 @@ function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.
 function AccordionPanel({ className, children, ...props }: AccordionPrimitive.Panel.Props) {
   return (
     <AccordionPrimitive.Panel
-      className={cn("w-full min-w-0 h-(--accordion-panel-height) overflow-hidden text-sm text-text-secondary transition-[height] duration-150 motion-reduce:transition-none data-ending-style:h-0 data-starting-style:h-0", className)}
+      className={mergeStateClassName(className, "w-full min-w-0 h-(--accordion-panel-height) overflow-hidden text-sm text-text-secondary transition-[height] duration-150 motion-reduce:transition-none data-ending-style:h-0 data-starting-style:h-0")}
       {...props}
     >
       <div className="border-t border-border-subtle px-4 py-4 leading-relaxed">{children}</div>

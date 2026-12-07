@@ -81,6 +81,31 @@ test("new interactive and status components preserve semantics", () => {
   assert.equal(typeof Combobox, "function");
 });
 
+test("stateful class names merge with defaults on the rendered controls", () => {
+  for (const checked of [true, false]) {
+    const html = render(Checkbox, {
+      defaultChecked: checked,
+      "aria-label": "Accept",
+      className: (state) => state.checked ? "checked-control size-6" : undefined,
+    });
+    const control = html.match(/<[^>]+role="checkbox"[^>]*>/)?.[0];
+    assert.ok(control);
+    assert.ok(control.includes(`aria-checked="${checked}"`));
+    const classes = control.match(/class="([^"]*)"/)?.[1].split(" ");
+    assert.ok(classes?.includes("group/checkbox"));
+    assert.equal(classes.includes("checked-control"), checked);
+    assert.equal(classes.includes("size-6"), checked);
+    assert.equal(classes.includes("size-4"), !checked);
+  }
+
+  const html = render(Button, {
+    disabled: true,
+    variant: "outline",
+    className: (state) => state.disabled ? "disabled-control" : undefined,
+  }, "Save");
+  assert.match(html, /class="[^"]*\bbg-surface\b[^"]*\bdisabled-control\b/);
+});
+
 test("buttons use Fuse variants and the sharp component geometry", () => {
   for (const variant of ["default", "outline", "ghost", "destructive"]) {
     const html = render(Button, { variant }, variant);

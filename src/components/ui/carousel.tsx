@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type Compo
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
-import { cn } from "@/lib/utils"
+import { cn, mergeStateClassName } from "@/lib/utils"
 import { Button } from "./button"
 
 type CarouselApi = UseEmblaCarouselType[1]
@@ -36,8 +36,18 @@ function useCarousel() {
   return context
 }
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)"
+
 function Carousel({ orientation = "horizontal", opts, plugins, setApi, className, children, "aria-label": ariaLabel = "Carousel", ...props }: CarouselProps) {
-  const [carouselRef, api] = useEmblaCarousel({ ...opts, axis: orientation === "horizontal" ? "x" : "y" }, plugins)
+  const { [reducedMotionQuery]: reducedMotion, ...breakpoints } = opts?.breakpoints ?? {}
+  const [carouselRef, api] = useEmblaCarousel({
+    ...opts,
+    axis: orientation === "horizontal" ? "x" : "y",
+    breakpoints: {
+      ...breakpoints,
+      [reducedMotionQuery]: { ...reducedMotion, duration: 0 },
+    },
+  }, plugins)
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
 
@@ -86,7 +96,7 @@ function CarouselPrevious({ className, onClick, children, "aria-label": ariaLabe
         onClick?.(event)
         if (!event.defaultPrevented) scrollPrev()
       }}
-      className={cn("absolute", orientation === "horizontal" ? "left-2 top-1/2 -translate-y-1/2" : "left-1/2 top-2 -translate-x-1/2 rotate-90", className)}
+      className={mergeStateClassName(className, "absolute", orientation === "horizontal" ? "left-2 top-1/2 -translate-y-1/2" : "left-1/2 top-2 -translate-x-1/2 rotate-90")}
     >
       {children ?? <ArrowLeftIcon aria-hidden="true" />}
     </Button>
@@ -108,7 +118,7 @@ function CarouselNext({ className, onClick, children, "aria-label": ariaLabel = 
         onClick?.(event)
         if (!event.defaultPrevented) scrollNext()
       }}
-      className={cn("absolute", orientation === "horizontal" ? "right-2 top-1/2 -translate-y-1/2" : "bottom-2 left-1/2 -translate-x-1/2 rotate-90", className)}
+      className={mergeStateClassName(className, "absolute", orientation === "horizontal" ? "right-2 top-1/2 -translate-y-1/2" : "bottom-2 left-1/2 -translate-x-1/2 rotate-90")}
     >
       {children ?? <ArrowRightIcon aria-hidden="true" />}
     </Button>
