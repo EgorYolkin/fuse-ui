@@ -3,7 +3,7 @@
 import type { ComponentProps } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
 
-import { cn } from "@/lib/utils";
+import { mergeStateClassName } from "@/lib/utils";
 import { Button } from "./button";
 import { themes, type Theme, useTheme } from "./theme-provider";
 
@@ -44,7 +44,7 @@ function ThemeToggle({
       type="button"
       variant={variant ?? (showLabel ? "ghost" : "outline")}
       size={size ?? (showLabel ? "default" : "icon")}
-      className={cn("theme-toggle", className)}
+      className={mergeStateClassName(className, "theme-toggle")}
       aria-label={accessibleLabel}
       title={accessibleLabel}
       data-theme={theme}

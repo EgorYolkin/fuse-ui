@@ -67,14 +67,50 @@ try {
         module: "ESNext",
         moduleResolution: "Bundler",
         target: "ES2022",
-        skipLibCheck: true,
+        noUncheckedSideEffectImports: true,
       },
       include: ["consumer.tsx"],
     }),
   );
   await writeFile(
     path.join(temporaryDirectory, "consumer.tsx"),
-    `import { Badge, Button, CodeBlock, Heading, Tabs, TabsContent, TabsList, TabsTrigger } from "@egoryolkin/fuse-ui";\nimport "@egoryolkin/fuse-ui/styles.css";\n\nexport const Example = () => <><Heading level={2}>Title</Heading><Button>Save</Button><Badge>Stable</Badge><Tabs defaultValue="preview"><TabsList><TabsTrigger value="preview">Preview</TabsTrigger></TabsList><TabsContent value="preview"><CodeBlock code="const ready = true" language="tsx" /></TabsContent></Tabs></>;\n`,
+    `import { Accordion, Badge, Button, CodeBlock, Heading, Tabs, TabsContent, TabsList, TabsTrigger } from "@egoryolkin/fuse-ui";
+import "@egoryolkin/fuse-ui/styles.css";
+
+export const Example = () => (
+  <>
+    <Heading level={2}>Title</Heading>
+    <Button>Save</Button>
+    <Badge>Stable</Badge>
+    <Tabs defaultValue="preview">
+      <TabsList><TabsTrigger value="preview">Preview</TabsTrigger></TabsList>
+      <TabsContent value="preview"><CodeBlock code="const ready = true" language="tsx" /></TabsContent>
+    </Tabs>
+  </>
+);
+
+type Value = { id: string };
+const overview: Value = { id: "overview" };
+
+export const ControlledAccordion = () => (
+  <Accordion<Value> value={[overview]} onValueChange={(values) => {
+    values[0]?.id.toUpperCase();
+    // @ts-expect-error The callback receives Value[], not any[].
+    values[0]?.missing;
+  }} />
+);
+
+export const InferredAccordion = () => (
+  <Accordion defaultValue={[overview]} onValueChange={(values) => {
+    values[0]?.id.toUpperCase();
+    // @ts-expect-error defaultValue infers Value for the callback.
+    values[0]?.missing;
+  }} />
+);
+
+// @ts-expect-error A string is not a Value.
+export const InvalidAccordion = () => <Accordion<Value> value={["overview"]} />;
+`,
   );
   await writeFile(
     path.join(temporaryDirectory, "consumer.mjs"),
@@ -97,7 +133,9 @@ try {
     ],
     { cwd: temporaryDirectory },
   );
-  run(path.join(temporaryDirectory, "node_modules", ".bin", "tsc"), ["-p", "tsconfig.json"], {
+  const tsc = path.join(temporaryDirectory, "node_modules", ".bin", "tsc");
+  run(tsc, ["-p", "tsconfig.json"], { cwd: temporaryDirectory });
+  run(tsc, ["-p", "tsconfig.json", "--module", "NodeNext", "--moduleResolution", "NodeNext"], {
     cwd: temporaryDirectory,
   });
   run("node", ["consumer.mjs"], { cwd: temporaryDirectory });
