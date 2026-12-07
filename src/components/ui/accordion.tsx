@@ -20,7 +20,7 @@ function AccordionHeader({ className, ...props }: AccordionPrimitive.Header.Prop
 function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.Trigger.Props) {
   return (
     <AccordionPrimitive.Trigger
-      className={cn("group flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 bg-transparent px-4 py-3 text-start text-sm font-semibold text-text-primary transition-colors outline-none not-aria-disabled:hover:bg-background-muted focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-disabled:cursor-not-allowed aria-disabled:text-text-muted", className)}
+      className={mergeStateClassName(className, "group flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 bg-transparent px-4 py-3 text-start text-sm font-semibold text-text-primary transition-colors outline-none not-aria-disabled:hover:bg-background-muted focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-disabled:cursor-not-allowed aria-disabled:text-text-muted")}
       {...props}
     >
       {children}

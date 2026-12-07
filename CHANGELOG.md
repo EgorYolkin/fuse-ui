@@ -13,6 +13,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Package declarations resolve under both `NodeNext` and `Bundler`, and
+  `Accordion` preserves the item value type in its change handler.
+- Base UI wrappers now merge state-dependent `className` results with their
+  defaults. `Switcher` reports selections whose value is an empty string.
+- `DataTable` searches primitive and nullable rows without throwing and shows
+  keyboard focus on its filter.
+- Carousel navigation skips animation when reduced motion is requested.
+  Toasts beyond the provider limit no longer occupy space or show controls.
 - Switch thumbs stay inset at both ends of the track in LTR and RTL layouts.
 - Unavailable accordion sections show a lock and muted text instead of an
   expand icon and do not highlight on hover.

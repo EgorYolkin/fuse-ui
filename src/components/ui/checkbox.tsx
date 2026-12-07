@@ -14,7 +14,7 @@ function Checkbox({ className, children, size = "default", ...props }: CheckboxP
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       data-size={size}
-      className={cn("group/checkbox inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[1px] border border-border-strong bg-surface text-primary-foreground outline-none transition-colors data-checked:bg-primary data-indeterminate:bg-primary focus-visible:ring-2 focus-visible:ring-ring/30 data-disabled:cursor-not-allowed data-disabled:opacity-50", checkboxSizes[size], className)}
+      className={mergeStateClassName(className, "group/checkbox inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[1px] border border-border-strong bg-surface text-primary-foreground outline-none transition-colors data-checked:bg-primary data-indeterminate:bg-primary focus-visible:ring-2 focus-visible:ring-ring/30 data-disabled:cursor-not-allowed data-disabled:opacity-50", checkboxSizes[size])}
       {...props}
     >
       {children ?? (
